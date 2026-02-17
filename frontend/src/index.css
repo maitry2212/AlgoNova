@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-main-bg: #0a0a0f;
+  --color-main-surface: #111118;
+  --color-main-elevated: #1a1a24;
+
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-hover: rgba(255, 255, 255, 0.06);
+
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-medium: rgba(255, 255, 255, 0.15);
+  --color-border-primary: rgba(139, 92, 246, 0.5);
+
+  --color-content-primary: #f0f0f5;
+  --color-content-secondary: #a0a0b0;
+  --color-content-tertiary: #6b6b80;
+
+  --color-brand-primary: #8b5cf6;
+  --color-brand-primary-hover: #7c3aed;
+  --color-brand-secondary: #06b6d4;
+  --color-brand-success: #10b981;
+  --color-brand-warning: #f59e0b;
+  --color-brand-danger: #ef4444;
+
+  --color-grad-start: #8b5cf6;
+  --color-grad-end: #06b6d4;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-main-bg);
+    color: var(--color-content-primary);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--color-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background-color: var(--color-glass-hover);
+    border-color: var(--color-border-medium);
+    transform: translateY(-2px);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-grad-start), var(--color-grad-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .badge-easy {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--color-brand-success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .badge-medium {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--color-brand-warning);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+  }
+
+  .badge-hard {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--color-brand-danger);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-hover));
+    color: white;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+  }
+
+  .btn-secondary {
+    background-color: var(--color-glass);
+    color: var(--color-content-primary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 10px;
+    padding: 12px 24px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .code-editor {
+    background-color: var(--color-main-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 12px;
+    padding: 20px;
+    color: var(--color-content-primary);
+    font-family: monospace;
+    width: 100%;
+    outline: none;
+  }
+}
